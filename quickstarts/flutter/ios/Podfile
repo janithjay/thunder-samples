@@ -29,7 +29,7 @@ flutter_ios_podfile_setup
 target 'Runner' do
   use_frameworks!
 
-  pod 'ThunderID', :git => 'https://github.com/thunder-id/ios-sdks', :branch => 'main'
+  pod 'ThunderID', :git => '../../../../ios-sdks'
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
   target 'RunnerTests' do

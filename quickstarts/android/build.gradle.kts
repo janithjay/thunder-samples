@@ -52,7 +52,14 @@ android {
 }
 
 dependencies {
-    implementation("com.github.thunder-id:android-sdks:v1.4.0")
+    // To run against an Android SDK that is not released yet, publish it with
+    // `./gradlew publishToMavenLocal` in android-sdks and set `thunderidUseMavenLocal=true` in
+    // ~/.gradle/gradle.properties (or run with ORG_GRADLE_PROJECT_thunderidUseMavenLocal=true).
+    if (providers.gradleProperty("thunderidUseMavenLocal").orNull == "true") {
+        implementation("dev.thunderid:android:1.4.0")
+    } else {
+        implementation("com.github.thunder-id:android-sdks:v1.4.0")
+    }
     implementation("com.google.android.play:integrity:1.6.0")
 
     val composeBom = platform("androidx.compose:compose-bom:2024.02.00")

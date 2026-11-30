@@ -1,0 +1,15 @@
+{
+  "originHash" : "787aa97f1244682434e6eb610e8db1491fdc216cfa35d36981c541bb41c935e8",
+  "pins" : [
+    {
+      "identity" : "ios-sdks",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/thunder-id/ios-sdks",
+      "state" : {
+        "revision" : "9145551e7e712d24cd7d6a44d74f2f4c79742788",
+        "version" : "1.4.0"
+      }
+    }
+  ],
+  "version" : 3
+}

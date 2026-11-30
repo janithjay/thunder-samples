@@ -1,9 +1,10 @@
 // Copyright 2026 The ThunderID Authors
 // SPDX-License-Identifier: Apache-2.0
 
-import {ChangeCredential, User, UserIcon, UserProfile} from '@thunderid/react';
+import {ActiveSessions, ChangeCredential, UserIcon, UserProfile, Passkeys, OrganizationUnitSwitcher} from '@thunderid/react';
 import {useState, type ComponentType, type ReactElement} from 'react';
 import {useSearchParams} from 'react-router';
+import AccountHome from '../components/AccountHome';
 
 function HomeIcon(): ReactElement {
   return (
@@ -47,6 +48,26 @@ function ShieldIcon(): ReactElement {
   );
 }
 
+function DevicesIcon(): ReactElement {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="2" y="4" width="14" height="10" rx="1.5" />
+      <path d="M1 17h16" />
+      <rect x="17" y="8" width="6" height="12" rx="1.5" />
+    </svg>
+  );
+}
+
 function ChevronIcon(): ReactElement {
   return (
     <svg
@@ -65,7 +86,7 @@ function ChevronIcon(): ReactElement {
   );
 }
 
-type Tab = 'home' | 'personal' | 'security';
+type Tab = 'home' | 'personal' | 'security' | 'devices';
 
 interface TabItem {
   id: Tab;
@@ -77,6 +98,7 @@ const TABS: TabItem[] = [
   {id: 'home', label: 'Home', icon: HomeIcon},
   {id: 'personal', label: 'Personal info', icon: PersonIcon},
   {id: 'security', label: 'Security', icon: ShieldIcon},
+  {id: 'devices', label: 'Devices', icon: DevicesIcon},
 ];
 
 interface Credential {
@@ -123,26 +145,6 @@ function CredentialCard({attribute, title, description, cta}: Credential): React
   );
 }
 
-interface Tile {
-  id: Tab;
-  icon: ComponentType;
-  // Each tone has a matching `account-tile-icon--<tone>` class in App.css.
-  tone: 'blue' | 'green';
-  title: string;
-  description: string;
-}
-
-const TILES: Tile[] = [
-  {
-    id: 'personal',
-    icon: PersonIcon,
-    tone: 'blue',
-    title: 'Personal info',
-    description: 'Name, email, phone, and profile photo',
-  },
-  {id: 'security', icon: ShieldIcon, tone: 'green', title: 'Security', description: 'Password and other credentials'},
-];
-
 const isTab = (value: string | null): value is Tab => TABS.some((t) => t.id === value);
 
 // Google Account-style layout: a persistent left nav switching between tabs of
@@ -179,34 +181,7 @@ export default function AccountPage(): ReactElement {
 
       <main className="account-content">
         <div className="account-content-inner">
-          {tab === 'home' && (
-            <User>
-              {(user) => {
-                const givenName: string =
-                  [user?.givenName, user?.given_name, user?.displayName, user?.username].find(
-                    (value: unknown): value is string => typeof value === 'string' && value.length > 0,
-                  ) ?? 'there';
-
-                return (
-                  <>
-                    <h2 className="account-content-title">Hi, {givenName}</h2>
-                    <p className="account-content-subtitle">Manage your info and security across ThunderID apps.</p>
-                    <div className="account-tiles">
-                      {TILES.map(({id, icon: Icon, tone, title, description}) => (
-                        <button key={id} type="button" className="account-tile" onClick={() => selectTab(id)}>
-                          <span className={`account-tile-icon account-tile-icon--${tone}`}>
-                            <Icon />
-                          </span>
-                          <span className="account-tile-title">{title}</span>
-                          <span className="account-tile-desc">{description}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </>
-                );
-              }}
-            </User>
-          )}
+          {tab === 'home' && <AccountHome onNavigate={selectTab} />}
 
           {tab === 'personal' && (
             <>
@@ -221,10 +196,20 @@ export default function AccountPage(): ReactElement {
               <h2 className="account-content-title">Security</h2>
               <p className="account-content-subtitle">Manage your password and other credentials.</p>
               <div className="account-security-list">
-                {CREDENTIALS.map((credential) => (
-                  <CredentialCard key={credential.attribute} {...credential} />
-                ))}
+              <ChangeCredential />
+              <Passkeys />
               </div>
+            </>
+          )}
+
+          {tab === 'devices' && (
+            <>
+              <h2 className="account-content-title">Your devices</h2>
+              <p className="account-content-subtitle">
+                Where you&apos;re signed in, and the apps you used there. Sign out of any device you don&apos;t
+                recognize.
+              </p>
+              <ActiveSessions />
             </>
           )}
         </div>

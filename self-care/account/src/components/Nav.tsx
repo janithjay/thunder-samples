@@ -1,27 +1,34 @@
 // Copyright 2026 The ThunderID Authors
 // SPDX-License-Identifier: Apache-2.0
 
-import {Loading, SignedIn, SignedOut, SignInButton, UserDropdown, useTheme} from '@thunderid/react';
+import {Loading, SignedIn, SignedOut, SignInButton, UserDropdown, useTheme, useThunderID} from '@thunderid/react';
 import {useEffect, type ReactElement} from 'react';
 import {Link, Outlet, useNavigate} from 'react-router';
+import AppLogo from './AppLogo';
 import ThemeToggle from './ThemeToggle';
-import ThunderMark from './ThunderMark';
+import useBrandTheme from '../hooks/useBrandTheme';
 
 export default function Nav(): ReactElement {
   const navigate = useNavigate();
+  const {meta} = useThunderID();
   const {colorScheme, toggleTheme} = useTheme();
   const dark: boolean = colorScheme === 'dark';
+  const appName: string = meta?.application?.name ?? 'My Account';
 
+  useBrandTheme(appName);
+
+  // On the root element only, so the brand colors set there (see useBrandTheme) are not shadowed by
+  // the dark palette redeclared on a descendant.
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
   }, [dark]);
 
   return (
-    <div className="app" data-theme={dark ? 'dark' : undefined}>
+    <div className="app">
       <nav className="nav">
         <Link to="/" className="nav-logo">
-          <ThunderMark height={24} dark={dark} />
-          <span className="wordmark-name">Account</span>
+          <AppLogo className="brand-logo brand-logo--nav" name={appName} url={meta?.application?.logoUrl} />
+          <span className="wordmark-name">{appName}</span>
         </Link>
         <div className="nav-actions">
           <ThemeToggle dark={dark} onToggle={toggleTheme} />
@@ -39,7 +46,7 @@ export default function Nav(): ReactElement {
       </nav>
 
       <Loading>
-        <div className="loading-screen">Loading…</div>
+        <div className="loading-screen">Loading</div>
       </Loading>
 
       <Outlet />

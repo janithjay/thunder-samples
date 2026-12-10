@@ -10,6 +10,8 @@ import './index.css';
 
 const baseUrl = import.meta.env.VITE_THUNDERID_BASE_URL;
 const clientId = import.meta.env.VITE_THUNDERID_CLIENT_ID;
+// Optional. With it, the app takes the name, logo and design the application has in ThunderID.
+const applicationId = import.meta.env.VITE_THUNDERID_APPLICATION_ID;
 
 const missingEnvVars: string[] = [
   !baseUrl && 'VITE_THUNDERID_BASE_URL',
@@ -19,7 +21,7 @@ const missingEnvVars: string[] = [
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {baseUrl && clientId ? (
-      <ThunderIDProvider baseUrl={baseUrl} clientId={clientId}>
+      <ThunderIDProvider baseUrl={baseUrl} clientId={clientId} applicationId={applicationId}>
         <App />
       </ThunderIDProvider>
     ) : (

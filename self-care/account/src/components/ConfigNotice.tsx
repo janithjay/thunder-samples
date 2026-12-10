@@ -3,7 +3,6 @@
 
 import {useState, type ReactElement} from 'react';
 import ThemeToggle from './ThemeToggle';
-import ThunderMark from './ThunderMark';
 
 type CopyField = 'cors' | 'redirect' | 'logout';
 
@@ -42,8 +41,7 @@ export default function ConfigNotice({missing}: ConfigNoticeProps): ReactElement
     <div className="app" data-theme={dark ? 'dark' : undefined}>
       <nav className="nav">
         <span className="nav-logo">
-          <ThunderMark height={24} dark={dark} />
-          <span className="wordmark-name">Account</span>
+          <span className="wordmark-name">My Account</span>
         </span>
         <div className="nav-actions">
           <ThemeToggle dark={dark} onToggle={toggleDark} />
@@ -52,10 +50,6 @@ export default function ConfigNotice({missing}: ConfigNoticeProps): ReactElement
 
       <div className="hero">
         <div className="hero-inner">
-          <div className="hero-mark">
-            <ThunderMark height={40} dark={dark} />
-          </div>
-
           <div className="hero-badge config-badge">
             <span className="hero-badge-line" />
             <span>Setup required</span>
@@ -65,7 +59,7 @@ export default function ConfigNotice({missing}: ConfigNoticeProps): ReactElement
           <h1 className="hero-title">Configuration needed</h1>
 
           <p className="hero-subtitle">
-            ThunderID Account can&apos;t reach ThunderID yet. Follow the steps below, then restart the dev server.
+            This app can&apos;t reach ThunderID yet. Follow the steps below, then restart the dev server.
           </p>
 
           <div className="config-step">

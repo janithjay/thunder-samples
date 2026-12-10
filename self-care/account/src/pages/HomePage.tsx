@@ -1,13 +1,14 @@
 // Copyright 2026 The ThunderID Authors
 // SPDX-License-Identifier: Apache-2.0
 
-import {SignedIn, SignedOut, SignInButton, useTheme} from '@thunderid/react';
+import {SignedIn, SignedOut, SignInButton, Typography, useThunderID} from '@thunderid/react';
 import type {ReactElement} from 'react';
 import {Navigate} from 'react-router';
-import ThunderMark from '../components/ThunderMark';
+import AppLogo from '../components/AppLogo';
 
 export default function HomePage(): ReactElement {
-  const {colorScheme} = useTheme();
+  const {meta} = useThunderID();
+  const appName: string = meta?.application?.name ?? 'My Account';
 
   return (
     <>
@@ -15,7 +16,7 @@ export default function HomePage(): ReactElement {
         <div className="hero">
           <div className="hero-inner">
             <div className="hero-mark">
-              <ThunderMark height={44} dark={colorScheme === 'dark'} />
+              <AppLogo className="brand-logo brand-logo--hero" name={appName} url={meta?.application?.logoUrl} />
             </div>
 
             <div className="hero-badge">
@@ -24,11 +25,13 @@ export default function HomePage(): ReactElement {
               <span className="hero-badge-line" />
             </div>
 
-            <h1 className="hero-title">Your Account, Your Way</h1>
+            <Typography variant="h1" fontWeight="bold" align="center" className="hero-title">
+              Your account, your way
+            </Typography>
 
-            <p className="hero-subtitle">
-              Manage your ThunderID account. Update your profile details and change your password in one place.
-            </p>
+            <Typography variant="body1" color="textSecondary" align="center" className="hero-subtitle">
+              Update your profile, change your password, and review where you are signed in, all in one place.
+            </Typography>
 
             <div className="hero-ctas">
               <SignInButton />

@@ -5,7 +5,7 @@
     <key>THUNDERID_BASE_URL</key>
     <string>https://localhost:8090</string>
     <key>THUNDERID_APPLICATION_ID</key>
-    <string>your-application-id</string>
+    <string>01a21d27-5020-7bdf-aa9f-352121d15821</string>
     <key>THUNDERID_ATTESTATION_ENABLED</key>
     <string>false</string>
 </dict>

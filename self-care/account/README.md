@@ -3,16 +3,20 @@
 # ThunderID Account Sample
 
 A React (Vite and TypeScript) app where signed-in users manage their own ThunderID account: view and edit their profile,
-and change their password. It is built with the self-care components of the
-[ThunderID React SDK](https://www.npmjs.com/package/@thunderid/react) (`@thunderid/react`).
+change their password, manage passkeys, and sign out of other devices. It is built with the self-care components of the
+[ThunderID React SDK](https://www.npmjs.com/package/@thunderid/react) (`@thunderid/react`), used as they are, with no
+custom forms.
 
-| Account page tab | SDK component      |
-| ---------------- | ------------------ |
-| Home             | `User`             |
-| Personal info    | `UserProfile`      |
-| Security         | `ChangeCredential` |
+| Account page tab | SDK component                                |
+| ---------------- | -------------------------------------------- |
+| Home             | `UserAvatar`, `Card`, `Typography`, `Button` |
+| Personal info    | `UserProfile`                                |
+| Security         | `ChangeCredential`, `Passkeys`               |
+| Devices          | `ActiveSessions`                             |
 
 The top bar uses `SignInButton`, `UserDropdown`, `SignedIn`, and `SignedOut`.
+
+This sample is the same app as the My Account app that ThunderID serves at `/myaccount`.
 
 ## Prerequisites
 
@@ -41,10 +45,23 @@ cd my-app
    cp .env.example .env
    ```
 
-   | Variable                   | Description                        |
-   | -------------------------- | ---------------------------------- |
-   | `VITE_THUNDERID_BASE_URL`  | Base URL of your ThunderID server. |
-   | `VITE_THUNDERID_CLIENT_ID` | Client ID of the application.      |
+   | Variable                        | Description                                                                |
+   | ------------------------------- | -------------------------------------------------------------------------- |
+   | `VITE_THUNDERID_BASE_URL`       | Base URL of your ThunderID server.                                         |
+   | `VITE_THUNDERID_CLIENT_ID`      | Client ID of the application.                                              |
+   | `VITE_THUNDERID_APPLICATION_ID` | Optional. ID of the application, to use its name, logo and design (below). |
+
+## Brand it
+
+Everything an end user sees comes from the application's settings in the ThunderID Console, with no ThunderID branding
+anywhere, so the app can carry your brand:
+
+- **Name and logo:** the application's name and logo show in the top bar, on the landing page, as the tab title, and as
+  the favicon.
+- **Design:** the design assigned to the application sets every color, corner radius and font, in light and dark mode.
+
+Set `VITE_THUNDERID_APPLICATION_ID` to read these settings. Until they load, or without the ID, the app shows the name
+"My Account", initials in place of a logo, and neutral colors.
 
 ## Run
 
@@ -58,7 +75,7 @@ Open [http://localhost:5173](http://localhost:5173) and sign in. You land on the
 ## Add a self-care component
 
 When the SDK ships a new self-care component, bump `@thunderid/react` in `package.json` and add the component to
-`src/pages/AccountPage.tsx`. For a new area, add a tab to `TABS` and `TILES`, and render the component for that tab.
+`src/pages/AccountPage.tsx`. For a new area, add a tab to `TABS`, and render the component for that tab.
 
 ## Learn more
 

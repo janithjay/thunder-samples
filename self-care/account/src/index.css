@@ -9,11 +9,7 @@
   padding: 0;
 }
 
+/* The theme's font, through the token App.css defines. */
 body {
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
+  font-family: var(--font-body);
 }

@@ -1,8 +1,8 @@
 overrides:
-  "@thunderid/javascript": "file:/Users/janithj/Documents/github/javascript-sdks/packages/javascript"
-  "@thunderid/browser": "file:/Users/janithj/Documents/github/javascript-sdks/packages/browser"
-  "@thunderid/react": "file:/Users/janithj/Documents/github/javascript-sdks/packages/react"
-  "@thunderid/react-router": "file:/Users/janithj/Documents/github/javascript-sdks/packages/react-router"
+  "@thunderid/javascript": "file:../../../javascript-sdks/packages/javascript"
+  "@thunderid/browser": "file:../../../javascript-sdks/packages/browser"
+  "@thunderid/react": "file:../../../javascript-sdks/packages/react"
+  "@thunderid/react-router": "file:../../../javascript-sdks/packages/react-router"
 allowBuilds:
   core-js: false
   unrs-resolver: true

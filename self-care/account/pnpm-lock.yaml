@@ -5,20 +5,20 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@thunderid/javascript': file:/Users/janithj/Documents/github/javascript-sdks/packages/javascript
-  '@thunderid/browser': file:/Users/janithj/Documents/github/javascript-sdks/packages/browser
-  '@thunderid/react': file:/Users/janithj/Documents/github/javascript-sdks/packages/react
-  '@thunderid/react-router': file:/Users/janithj/Documents/github/javascript-sdks/packages/react-router
+  '@thunderid/javascript': file:../../../javascript-sdks/packages/javascript
+  '@thunderid/browser': file:../../../javascript-sdks/packages/browser
+  '@thunderid/react': file:../../../javascript-sdks/packages/react
+  '@thunderid/react-router': file:../../../javascript-sdks/packages/react-router
 
 importers:
 
   .:
     dependencies:
       '@thunderid/react':
-        specifier: file:/Users/janithj/Documents/github/javascript-sdks/packages/react
+        specifier: file:../../../javascript-sdks/packages/react
         version: file:../../../javascript-sdks/packages/react(@types/react@19.2.14)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)(supports-color@7.2.0)
       '@thunderid/react-router':
-        specifier: file:/Users/janithj/Documents/github/javascript-sdks/packages/react-router
+        specifier: file:../../../javascript-sdks/packages/react-router
         version: file:../../../javascript-sdks/packages/react-router(@thunderid/browser@file:../../../javascript-sdks/packages/browser)(@thunderid/react@file:../../../javascript-sdks/packages/react(@types/react@19.2.14)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)(supports-color@7.2.0))(react-router@8.3.0(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react@19.2.9)
       react:
         specifier: 19.2.9

@@ -15,8 +15,8 @@
     "format:fix": "prettier --write --cache ."
   },
   "dependencies": {
-    "@thunderid/react": "file:/Users/janithj/Documents/github/javascript-sdks/packages/react",
-    "@thunderid/react-router": "file:/Users/janithj/Documents/github/javascript-sdks/packages/react-router",
+    "@thunderid/react": "file:../../../javascript-sdks/packages/react",
+    "@thunderid/react-router": "file:../../../javascript-sdks/packages/react-router",
     "react": "19.2.9",
     "react-dom": "19.2.9",
     "react-router": "8.3.0"

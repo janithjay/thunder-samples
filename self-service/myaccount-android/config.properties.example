@@ -1,0 +1,22 @@
+# Copy to config.properties and fill in. config.properties is not committed.
+
+# The ThunderID server the app signs in with. For a server on this computer, run `adb reverse tcp:8090 tcp:8090`
+# so the emulator reaches it as localhost, the name on its certificate.
+THUNDERID_BASE_URL=https://localhost:8090
+
+# The ID of the app's own application in the Console, of the Mobile type (Applications > the application >
+# General). The app signs in through it: the server runs a sign-in in an app only for a Mobile application.
+THUNDERID_APPLICATION_ID=
+
+# The OAuth client ID of that Mobile application (its Protocol settings). The app exchanges each sign-in for
+# tokens as this client, so the application needs the token exchange grant.
+THUNDERID_CLIENT_ID=
+
+# The ID of the My Account application whose settings the app shows: its logo, colors and the tabs set on its My
+# Account page. The same application as the web My Account, so one change in the Console reaches both. Defaults
+# to THUNDERID_APPLICATION_ID.
+THUNDERID_MY_ACCOUNT_APPLICATION_ID=
+
+# Optional: a checkout of https://github.com/thunder-id/android-sdks to build against, in place of the SDK bundled
+# in thunderid-sdk/.
+THUNDERID_ANDROID_SDK_PATH=

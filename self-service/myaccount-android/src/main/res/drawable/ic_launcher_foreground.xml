@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The brand's logo inside the launcher icon's safe zone: an adaptive icon may crop up to a third of its edges. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/brand_logo"
+    android:inset="27%" />

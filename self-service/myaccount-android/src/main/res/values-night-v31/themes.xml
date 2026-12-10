@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.MyAccount" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/brand_background_dark</item>
+        <item name="android:windowSplashScreenBackground">@color/brand_background_dark</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/brand_launcher_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- The app draws its own dark theme: the system, or a skin such as MIUI's, must not darken it again. -->
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+    </style>
+</resources>

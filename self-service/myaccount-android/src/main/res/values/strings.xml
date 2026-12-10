@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's own text. Text set for the application on the server, in its myaccount translations, replaces the
+     text with the same key (see Texts.kt). -->
+<resources>
+    <string name="loading">Loading</string>
+    <string name="error_title">The app could not start</string>
+    <string name="error_retry">Try again</string>
+    <string name="error_config">Check THUNDERID_BASE_URL and THUNDERID_APPLICATION_ID in config.properties.</string>
+
+    <string name="sign_out">Sign out</string>
+    <string name="account_menu">Account menu</string>
+
+    <string name="tab_home">Home</string>
+    <string name="tab_personal">Personal info</string>
+    <string name="tab_security">Security</string>
+    <string name="tab_devices">Devices</string>
+
+    <string name="title_personal">Personal info</string>
+    <string name="title_security">Security</string>
+    <string name="title_devices">Your devices</string>
+    <string name="subtitle_personal">Manage the basic profile info others may see.</string>
+    <string name="subtitle_security">Manage your password, passkeys and other credentials.</string>
+    <string name="subtitle_devices">Where you\'re signed in. Sign out of any device you don\'t recognize.</string>
+
+    <string name="home_greeting">Welcome, %1$s</string>
+    <string name="home_subtitle">Manage your info, security and devices.</string>
+    <string name="home_personal_title">Personal info</string>
+    <string name="home_personal_detail">Your name, email and other details.</string>
+    <string name="home_security_title">Security checkup</string>
+    <string name="home_password_detail">Change your password</string>
+    <string name="home_passkeys_detail">Sign in with your fingerprint or face</string>
+
+    <string name="password_title">Password</string>
+    <string name="credential_title">Change your %1$s</string>
+    <string name="credential_changed">Your %1$s has been changed.</string>
+
+    <string name="passkeys_title">Passkeys</string>
+
+    <string name="profile_saved">Your changes have been saved.</string>
+    <string name="widget_open">Open</string>
+    <string name="widget_image_unavailable">Image unavailable</string>
+</resources>
